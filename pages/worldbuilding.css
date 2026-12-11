@@ -17,13 +17,14 @@
 /*---------------------------------------------------------*/
 :root {
     /*COLORS*/
-    --text: white;
-    --header: rgb(14, 1, 82);
+    --background: white;
+    --accent: rgb(14, 1, 82);
     --transparent: rgba(255, 255, 255, 0.475);
 
     --card-text: rgb(14, 1, 82);
-    --card: rgba(251, 251, 252, 0.881);
-    --card-hover: rgba(190, 190, 190, 0.881);
+    --card-text-hover: rgb(9, 0, 53);
+    --card: rgb(210, 210, 255);
+    --card-hover: rgb(179, 179, 223);
 
     /*FONTS*/
     --font-header: Cerotta;
@@ -38,6 +39,26 @@
     --size-h6: 2em;
     --size-body: 1em;
     --size-small: 0.8em;
+
+    /* CARD PLAQUE SHAPE & BORDER SETTINGS */
+    --r: 20px;
+    /* Corner scoop size */
+
+    --inset: 5px;
+    /* Gap between outer edge and inner border */
+
+    --border-w: 2px;
+    /* Inner border thickness */
+
+    --bg: var(--card);
+    /* Uses your existing --card color variable */
+
+    --card-line: #b2b2dc;
+    --card-line-hover: #9898c2;
+    /* Inner border color (adjust to match your theme) */
+
+    --r1: calc(var(--r) + var(--inset));
+    --r2: calc(var(--r) + var(--inset) + var(--border-w));
 }
 
 /*---------------------------------------------------------*/
@@ -48,20 +69,9 @@
 body {
     margin: 0px;
     padding: 0px;
-    background-image: url(/images/stars.jpg);
+    background-image: url(/images/full-bloom.webp);
+    background-size: 300px;
     background-repeat: repeat;
-    background-size: 400px;
-}
-
-.page-container {
-    display: grid;
-    grid-template-columns: 150px 1fr;
-    grid-template-rows: auto;
-    grid-template-areas: 
-    'navbar species';
-    margin: 40px;
-    padding: 10px;
-    background-color: var(--transparent);
 }
 
 article {
@@ -70,7 +80,7 @@ article {
 
 .container {
     grid-area: navbar;
-    background-color: var(--header);
+    background-color: var(--accent);
 }
 
 h1 {
@@ -106,7 +116,7 @@ h6 {
     padding: 0px;
     margin: 10px 0px;
     font-family: var(--font-header);
-    color: var(--text);
+    color: var(--accent);
     text-align: center;
 }
 
@@ -115,7 +125,7 @@ a {
     font-size: var(--font-body);
     font-family: var(--font-body);
     text-decoration: none;
-    color: black;
+    color: white;
 }
 
 .subtitle {
@@ -128,54 +138,86 @@ a:hover {
 
 nav {
     padding: 10px;
-    background-color: var(--header);
-    border-radius: 5px;
+    margin-bottom: 50px;
+}
+
+nav h1 {
+    color: var(--background);
 }
 
 nav ul {
     list-style: none;
+    place-self: center;
     padding: 0px;
     margin: 0px;
 }
 
-nav ul li a {
-    color: white;
-    text-decoration: none;
+nav li {
+    display: inline-block;
+    margin: 20px 10px;
+    margin-bottom: 20px;
 }
 
 /*-------------------------------------------------------------------------*/
-.divider {
-    place-self: center;
-    width: 75vw;
-    background-color: var(--header);
-    border-radius: 5px;
-}
 
 .cards-container {
+    margin-bottom: 40px;
     place-content: center;
     place-self: center;
-    max-width: 90vw;
-    overflow: hidden;
+    max-width: 95vw;
     display: flex;
     flex-wrap: wrap;
     flex-grow: 1;
 }
 
+.c-cards-container {
+    margin-bottom: 40px;
+    place-content: center;
+    place-self: center;
+    max-width: 95vw;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    flex-grow: 1;
+}
+
 .card {
-    margin: 10px;
-    padding: 10px;
-    place-items: center;
     display: grid;
-    max-width: max-content;
-    min-width: 50px;
+    place-items: center;
+    margin: 10px;
+    padding: 20px 24px;
+    width: 350px;
+    transition: width 0.3s ease-in-out;
     grid-template-areas:
         'svg title'
         'svg desc'
         'subtitle desc';
-    grid-template-columns: 100px minmax(min-content, 350px);
-    grid-template-rows: 50px minmax(min-content, max-content) auto;
-    background-color: var(--card);
-    border-radius: 5px;
+    grid-template-columns: 100px minmax(200px, 500px);
+    grid-template-rows: 60px minmax(auto, auto);
+
+    background:
+        radial-gradient(circle at 0 0, transparent var(--r1), var(--card-line) calc(var(--r1) + 0.5px) var(--r2), transparent calc(var(--r2) + 0.5px)) 0 0 / 51% 51% no-repeat,
+        radial-gradient(circle at 100% 0, transparent var(--r1), var(--card-line) calc(var(--r1) + 0.5px) var(--r2), transparent calc(var(--r2) + 0.5px)) 100% 0 / 51% 51% no-repeat,
+        radial-gradient(circle at 0 100%, transparent var(--r1), var(--card-line) calc(var(--r1) + 0.5px) var(--r2), transparent calc(var(--r2) + 0.5px)) 0 100% / 51% 51% no-repeat,
+        radial-gradient(circle at 100% 100%, transparent var(--r1), var(--card-line) calc(var(--r1) + 0.5px) var(--r2), transparent calc(var(--r2) + 0.5px)) 100% 100% / 51% 51% no-repeat,
+
+        linear-gradient(var(--card-line), var(--card-line)) top var(--inset) left var(--r1) / calc(100% - 2 * var(--r1)) var(--border-w) no-repeat,
+        linear-gradient(var(--card-line), var(--card-line)) bottom var(--inset) left var(--r1) / calc(100% - 2 * var(--r1)) var(--border-w) no-repeat,
+        linear-gradient(var(--card-line), var(--card-line)) left var(--inset) top var(--r1) / var(--border-w) calc(100% - 2 * var(--r1)) no-repeat,
+        linear-gradient(var(--card-line), var(--card-line)) right var(--inset) top var(--r1) / var(--border-w) calc(100% - 2 * var(--r1)) no-repeat,
+
+        var(--bg);
+
+    -webkit-mask:
+        radial-gradient(var(--r) at 0 0, #0000 98%, #000) 0 0 / 51% 51% no-repeat,
+        radial-gradient(var(--r) at 100% 0, #0000 98%, #000) 100% 0 / 51% 51% no-repeat,
+        radial-gradient(var(--r) at 0 100%, #0000 98%, #000) 0 100% / 51% 51% no-repeat,
+        radial-gradient(var(--r) at 100% 100%, #0000 98%, #000) 100% 100% / 51% 51% no-repeat;
+    mask:
+        radial-gradient(var(--r) at 0 0, #0000 98%, #000) 0 0 / 51% 51% no-repeat,
+        radial-gradient(var(--r) at 100% 0, #0000 98%, #000) 100% 0 / 51% 51% no-repeat,
+        radial-gradient(var(--r) at 0 100%, #0000 98%, #000) 0 100% / 51% 51% no-repeat,
+        radial-gradient(var(--r) at 100% 100%, #0000 98%, #000) 100% 100% / 51% 51% no-repeat;
 }
 
 .card h6 {
@@ -194,20 +236,46 @@ nav ul li a {
     color: var(--card-text);
     place-self: center;
     text-align: center;
-    width: fit-content;
+    width: 170px;
 }
 
 .card .subtitle {
     grid-area: subtitle;
     font-style: oblique;
+    width: fit-content;
     color: var(--card-text);
 }
 
 .card svg {
-    width: 80px;
+    width: 50px;
+    place-self: center;
     grid-area: svg;
 }
 
 .card:hover {
-    background-color: var(--card-hover);
+    width: 400px;
+}
+
+.c-card {
+    display: block;
+    float: left;
+    width: 300px;
+    margin: 8px 15px;
+    padding: 10px 15px;
+    place-self: center;
+    background-color: var(--accent);
+    border-radius: 5px;
+}
+
+.c-title {
+    color: var(--background);
+}
+
+.c-subtitle {
+    text-align: center;
+    font-style: italic;
+}
+
+.c-desc {
+    text-align: center;
 }

@@ -14,17 +14,31 @@
     src: url(/fonts/Mulish-VariableFont.ttf);
 }
 
+@font-face {
+    font-family: "PlayfairDisplay";
+    src: url(/fonts/PlayfairDisplay-VariableFont.ttf)
+}
+
+@font-face {
+    font-family: "PlayfairDisplayItalics";
+    src: url(/fonts/PlayfairDisplay-Italic-VariableFont.ttf)
+}
+
 /*---------------------------------------------------------*/
 :root {
     /*COLORS*/
-    --color-wylonians-lightest: #c6ccec;
-    --color-wylonians-light: #7d90e8;
-    --color-wylonians-standard: #002dff;
-    --color-wylonians-dark: #0925aa;
-    --color-wylonians-darkest: #000e4f;
+    --color-wylonians-lightest: #b3cde0;
+    --color-wylonians-light: #6497b1;
+    --color-wylonians-standard: #005b96;
+    --color-wylonians-dark: #03396c;
+    --color-wylonians-darkest: #011f4b;
+    --color-black: black;
+    --color-gray: gray;
+    --color-white: white;
 
     /*FONTS*/
-    --font-header: Cerotta;
+    --font-header: PlayfairDisplay;
+    --font-headerItalics: PlayfairDisplayItalics;
     --font-body: Mulish;
 
     /*FONT SIZES*/
@@ -47,7 +61,8 @@ body {
     display: grid;
     padding: 0px;
     margin: 0px;
-    background-color: var(--color-wylonians-darkest);
+    background-color: var(--color-white);
+    color: var(--color-white);
 }
 
 h1 {
@@ -76,12 +91,47 @@ h6 {
 
 h1, h2, h3, h4, h5, h6 {
     padding: 0px;
-    margin: 0px;
-    font-family: var(--font-header);
-    color: var(--color-wylonians-dark);
+    margin: 20px 0px 20px 0px;
+    font-family: PlayfairDisplay;
+    color: var(--color-wylonians-darker);
 }
 
-p {
+h1 em {
+    font-family: PlayfairDisplayItalics;
+}
+
+h2 em {
+    font-family: PlayfairDisplayItalics;
+}
+
+h3 em {
+    font-family: PlayfairDisplayItalics;
+}
+
+h4 em {
+    font-family: PlayfairDisplayItalics;
+}
+
+h5 em {
+    font-family: PlayfairDisplayItalics;
+}
+
+h6 em {
+    font-family: PlayfairDisplayItalics;
+}
+
+table {
+    border: transparent;
+}
+
+th {
+    font-family: Mulish;
+    font-size: 1em;
+    text-align: right;
+    padding-right: 10px;
+}
+
+p, td {
     padding: 0px;
     margin: 0px;
     font-family: var(--font-body);
@@ -104,15 +154,51 @@ nav a {
     color: white;
 }
 
+ main {
+    margin: 20px;
+    padding: 20px;
+    background-color: var(--color-wylonians-dark);
+    border-radius: 10px;
+ }
+
 /*---------------------------------------------------------*/
+.add-padding {
+    padding: 20px;
+}
 
 .add-padding-right {
     padding-right: 10px;
 }
 
+.add-padding-bottom {
+    padding-bottom: 10px;
+}
 /*---------------------------------------------------------*/
 
 .header {
     padding: 20px;
     background-color: black;
+}
+
+.hero img {
+    padding: 0px 0px 0px 20px;
+    float: right;
+    min-width: 100px;
+    max-width: 500px;
+}
+
+.char-stats {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: minmax(min-width, max-width);
+    background-color: var(--color-wylonians-darkest);
+    border-radius: 5px;
+    place-items: center;
+}
+
+.char-stats table {
+    display: block;
+    margin: 5px;
+    padding: 10px;
 }
