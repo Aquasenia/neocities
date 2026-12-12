@@ -39,6 +39,7 @@
     --size-h6: 2em;
     --size-body: 1em;
     --size-small: 0.8em;
+    --size-body-hover: 1.1em;
 
     /* CARD PLAQUE SHAPE & BORDER SETTINGS */
     --r: 20px;
@@ -132,13 +133,12 @@ a {
     font-size: var(--size-small);
 }
 
-a:hover {
-    color: var(--card-hover);
-}
-
 nav {
+    position: sticky;
     padding: 10px;
     margin-bottom: 50px;
+    top: 0;
+    overflow: hidden;
 }
 
 nav h1 {
@@ -154,39 +154,31 @@ nav ul {
 
 nav li {
     display: inline-block;
-    margin: 20px 10px;
+    margin-top: 20px;
     margin-bottom: 20px;
+}
+
+nav li a {
+    margin: 20px 10px;
+    color: lightsteelblue;
+    font-size: var(--size-body);
+    font-weight: 400;
+    transition: font-size 0.3s, font-weight 0.3s;
+}
+
+nav li a:hover {
+    font-size: var(--size-body-hover);
+    font-weight: 800;
 }
 
 /*-------------------------------------------------------------------------*/
 
-.cards-container {
-    margin-bottom: 40px;
-    place-content: center;
-    place-self: center;
-    max-width: 95vw;
-    display: flex;
-    flex-wrap: wrap;
-    flex-grow: 1;
-}
-
-.c-cards-container {
-    margin-bottom: 40px;
-    place-content: center;
-    place-self: center;
-    max-width: 95vw;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    flex-grow: 1;
-}
-
 .card {
     display: grid;
     place-items: center;
-    margin: 10px;
+    margin: 10px 5px;
     padding: 20px 24px;
-    width: 350px;
+    width: 390px;
     transition: width 0.3s ease-in-out;
     grid-template-areas:
         'svg title'
@@ -256,26 +248,36 @@ nav li {
     width: 400px;
 }
 
-.c-card {
-    display: block;
-    float: left;
-    width: 300px;
-    margin: 8px 15px;
-    padding: 10px 15px;
-    place-self: center;
-    background-color: var(--accent);
-    border-radius: 5px;
+.masonry {
+  --gutter: 0.25em;
+  --flow-space: var(--gutter);
+  --switcher-target-container-width: 28rem;
 }
 
-.c-title {
-    color: var(--background);
+.masonry img {
+  width: 100%;
 }
 
-.c-subtitle {
-    text-align: center;
-    font-style: italic;
+.switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gutter, 1em);
+  align-items: var(--switcher-vertical-alignment, flex-start);
 }
 
-.c-desc {
-    text-align: center;
+.switcher > * {
+  flex-grow: 1;
+  flex-basis: calc(
+    (var(--switcher-target-container-width, 40rem) - 100%) * 999
+  );
+}
+
+.flow > * + * {
+  margin-block-start: var(--flow-space, 1em);
+}
+
+.wrapper {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
